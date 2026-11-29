@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QWallet by BB84</title>
+<link rel="stylesheet" href="theme/bb84-theme.css"><link rel="stylesheet" href="styles.css"></head>
+<body class="bb84-ui qw-popup">
+  <header class="qw-header">
+    <a class="bb84-brand" href="https://www.bb84.sh" target="_blank" rel="noopener"><img src="icons/icon-96.png" alt=""><span>QWallet<span class="bb84-brand-suffix"> by BB84</span></span></a>
+    <div class="qw-header-right"><span id="net"></span><button id="console" class="qw-icon-btn" title="Console: dApp requests and errors" aria-label="Console"></button><button id="lock" class="qw-icon-btn" title="Lock" aria-label="Lock" hidden></button></div>
+  </header>
+  <main class="qw-scroll"><div id="content" class="qw-main"></div><p class="bb84-field-error qw-error" id="error" role="alert"></p></main>
+  <nav class="qw-tabbar" id="tabbar" hidden>
+    <button class="qw-tab" id="tab-wallet" data-screen="wallet"></button>
+    <button class="qw-tab" id="tab-activity" data-screen="activity"></button>
+    <button class="qw-tab" id="tab-settings" data-screen="settings"></button>
+  </nav>
+<script type="module" src="popup.js"></script></body></html>

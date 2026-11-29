@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "QWallet by BB84",
+  "version": "0.1.0",
+  "description": "Quantum-safe Solana wallet for dApps: a Falcon-512 smart account. By BB84 (www.bb84.sh). Experimental and unaudited.",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "QWallet by BB84",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://api.devnet.solana.com/*",
+    "https://api.mainnet-beta.solana.com/*",
+    "https://relayerqwallet.bb84.fun/*",
+    "https://gateway.bb84.fun/*",
+    "https://lite-api.jup.ag/*",
+    "https://transaction-v1.raydium.io/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "short_name": "QWallet",
+  "homepage_url": "https://www.bb84.sh",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+keys/
+export/
+logs/
+downloads/
+programs/
+target/
+wasm/*.wasm
+extension/dist/
+extension/dist-dev/
+test/dapp/dist/

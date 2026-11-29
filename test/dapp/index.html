@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Test dApp</title>
+<style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #fff; color: #1d1d1b; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+button { font: inherit; padding: 8px 12px; margin: 4px 4px 4px 0; border-radius: 8px; border: 1px solid #bbb; background: #f4f4f1; cursor: pointer; }
+code, pre { font: 13px/1.4 ui-monospace, monospace; }
+pre { background: #f4f4f1; padding: 10px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style></head>
+<body><main>
+<h1>Test dApp</h1>
+<p>An ordinary dApp page using <code>@solana/wallet-adapter</code>'s Wallet Standard adapter. It knows nothing about qwallet.</p>
+<div id="wallets">Looking for wallets…</div>
+<p>Connected: <code id="address">no</code></p>
+<div>
+  <button id="send-sol" disabled>Send 0.01 SOL + memo</button>
+  <button id="sign-tx" disabled>Sign a transfer (dApp sends it)</button>
+  <button id="sign-message" disabled>Sign in (sign a message)</button>
+  <button id="needs-signer" disabled>Create a token mint (needs a new keypair)</button>
+  <button id="send-big" disabled>Send with a 600-byte memo (too big)</button>
+</div>
+<pre id="log"></pre>
+</main><script type="module" src="main.js"></script></body></html>

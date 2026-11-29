@@ -1,0 +1,24 @@
+[package]
+name = "qwallet-falcon-verify"
+version = "0.1.0"
+description = "qwallet relayer: the exact Falcon-512 check qpt's blueshift build runs on mainnet, as WebAssembly"
+edition = "2021"
+publish = false
+
+# On its own, outside any workspace (wasm32 only).
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Unpatched on purpose: mainnet qpt (deployed 2026-11-01) was built with crates.io 0.1.2, so the relayer
+# must accept and reject exactly what the chain does. See pq-validator/solana-falcon512/PATCHED.md.
+solana-falcon512 = "=0.1.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

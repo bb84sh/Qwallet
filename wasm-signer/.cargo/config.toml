@@ -1,0 +1,6 @@
+# The wallet page supplies randomness (crypto.getRandomValues) through the `env.random_fill` import.
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg", 'getrandom_backend="custom"']

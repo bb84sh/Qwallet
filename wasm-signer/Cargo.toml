@@ -1,0 +1,23 @@
+[package]
+name = "qpt-wasm"
+version = "0.1.0"
+description = "QWallet: Falcon-512 key generation and signing (falcon-rust), compiled to WebAssembly for the browser"
+edition = "2021"
+publish = false
+
+# Built on its own (wasm32 only).
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+falcon-rust = "0.3.1"
+getrandom = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

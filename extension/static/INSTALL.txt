@@ -1,0 +1,46 @@
+QWallet by BB84 0.1.0: quantum-safe Solana wallet (Falcon-512 smart account). www.bb84.sh
+EXPERIMENTAL AND UNAUDITED. Solana MAINNET, real SOL. Use small amounts.
+
+Install (Chrome, Brave or Edge on a computer)
+1. Unzip this file into a folder you'll keep (Chrome loads the extension from it).
+2. Open chrome://extensions (Brave: brave://extensions, Edge: edge://extensions).
+3. Turn on "Developer mode" (top right).
+4. Click "Load unpacked" and choose the unzipped folder (the one holding manifest.json).
+5. Pin "QWallet by BB84" from the puzzle-piece menu.
+
+Update to a new version
+- Unzip the new file over the old folder, then press the reload icon on QWallet in chrome://extensions
+  and refresh any open dApp tabs. Your wallet and password stay as they are.
+
+Set up a wallet
+1. Open QWallet, set a password (10+ characters). It encrypts your keys; it can't be recovered.
+2. Choose a real quantum computer (paid in USDC) or the free QWallet seed pool, then Continue.
+3. Send about 0.02 SOL to your owner key (setup step 1 shows it, with a Copy button).
+   Registering needs 0.00871 SOL: 0.0087 of it is rent, kept for good.
+4. Press Register. Then Add (moves SOL from the owner key into your quantum wallet).
+5. Optional and permanent: Switch on Q-Day. After that only your Falcon key can move funds.
+6. Settings > Backup: download the encrypted backup and keep it safe.
+
+Try it with a dApp
+- Open the dApp, press Connect Wallet, choose "QWallet", approve in the QWallet window.
+- Start with a tiny swap on raydium.io (e.g. 0.001 SOL to USDC). QWallet's window lists every step
+  before you approve; it ends with a small fee repayment to the QWallet relayer.
+- If QWallet says the transaction is over Solana's 1,232-byte limit, that dApp's transaction is too
+  big for a quantum wallet today (default jup.ag swaps are, by a few bytes).
+- "Sign in with Solana" (message signing) never works: a quantum wallet has no Ed25519 key.
+
+If a dApp won't connect
+- Open QWallet and press the Console icon (top right, next to the lock). It shows your setup status and
+  every dApp request with its error. "Copy all" copies it as text to share.
+- "Not registered yet" is the usual cause: finish setup steps 1 and 2. QWallet also opens its setup
+  window by itself when a dApp tries to connect too early.
+
+Your owner key
+- QWallet makes two keys: an owner key (a normal Solana key, used for setup) and your Falcon-512 key.
+  Your quantum wallet address has no private key at all: only your Falcon key controls it.
+- Settings > Owner key shows its address and balance. "Move to quantum wallet" moves its SOL in;
+  "Export private key" (asks your password) shows it for Phantom or Solflare's "Import private key".
+- Until Q-Day is on, the owner key can also move your quantum wallet's funds: never share it.
+
+Credits: Settings > About and credits. Icons by Lucide (ISC); fonts Geist and JetBrains Mono (SIL OFL 1.1);
+the Solana logo is a trademark of the Solana Foundation. License texts: licenses/THIRD-PARTY.txt.

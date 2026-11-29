@@ -1,0 +1,39 @@
+{
+  "name": "qwallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A quantum-safe Solana wallet for dApps: a qpt Falcon-512 smart account behind the Wallet Standard",
+  "type": "module",
+  "scripts": {
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build:ext": "node scripts/build-extension.mjs",
+    "relayer": "node relayer/server.mjs",
+    "localnet": "bash scripts/localnet.sh",
+    "setup:local": "node scripts/setup-local.mjs",
+    "test:wrap": "node test/e2e-wrap.mjs",
+    "build:ext:dev": "node scripts/build-extension.mjs --dev",
+    "package": "node scripts/package.mjs",
+    "fetch-programs": "bash scripts/fetch-programs.sh"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "@solana/web3.js": "1.99.0",
+    "@wallet-standard/wallet": "1.1.1",
+    "buffer": "6.0.3",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@solana/wallet-adapter-base": "0.9.28",
+    "@solana/wallet-standard-wallet-adapter-base": "1.1.7",
+    "@wallet-standard/app": "1.1.1",
+    "esbuild": "0.28.2",
+    "lucide-static": "1.72.0",
+    "playwright": "1.64.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bb84sh/Qwallet.git"
+  },
+  "homepage": "https://www.bb84.sh",
+  "license": "MIT"
+}
